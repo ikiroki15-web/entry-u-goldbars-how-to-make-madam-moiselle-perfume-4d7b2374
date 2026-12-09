@@ -65,6 +65,15 @@ function main(): void {
   if (recipe.length === 0 || recipe.length > MAX_CHARS) {
     throw new Error(`recipe is ${recipe.length} chars, must be 1-${MAX_CHARS}`);
   }
+  // The safety note and the maceration step are what make the recipe safe
+  // and followable at home; a recipe that lost either in an edit is not
+  // shippable even if it still fits the length cap.
+  if (!recipe.includes("Patch-test") || !recipe.includes("rest 4 wks")) {
+    throw new Error("recipe lost its safety note or maceration step");
+  }
+  if (!recipe.endsWith(".")) {
+    throw new Error("recipe must end with a full stop");
+  }
 
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", recipe, "utf8");
